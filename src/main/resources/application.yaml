@@ -1,5 +1,9 @@
 server:
-  port: 8080
+  port: 8086
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: TRACE
 api:
   base-url: http://localhost:8082
 spring:
@@ -14,7 +18,7 @@ spring:
             client-secret: secret
             client-authentication-method: client_secret_basic
             authorization-grant-type: authorization_code
-            redirect-uri: "http://127.0.0.1:8080/login/oauth2/code/demo-client"
+            redirect-uri: "http://127.0.0.1:8086/login/oauth2/code/demo-client"
             scope: openid,profile,email,api.read,api.write
         provider:
           demo-client:
