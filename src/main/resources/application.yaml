@@ -1,0 +1,22 @@
+server:
+  port: 8080
+api:
+  base-url: http://localhost:8082
+spring:
+  application:
+    name: demo-auth-client
+  security:
+    oauth2:
+      client:
+        registration:
+          demo-client:
+            client-id: demo-client
+            client-secret: secret
+            client-authentication-method: client_secret_basic
+            authorization-grant-type: authorization_code
+            redirect-uri: "http://127.0.0.1:8080/login/oauth2/code/demo-client"
+            scope: openid,profile,email,api.read,api.write
+        provider:
+          demo-client:
+            issuer-uri: http://localhost:9000
+            user-name-attribute: preferred_username
